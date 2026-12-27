@@ -1,0 +1,58 @@
+import { Repository } from 'typeorm';
+import { Document } from './entities/document.entity';
+import { DocumentFolder } from './entities/document-folder.entity';
+import { DocumentVersion } from './entities/document-version.entity';
+import { DocumentAccessLog } from './entities/document-access-log.entity';
+import { CreateDocumentDto, UpdateDocumentDto, UpdateDocumentStatusDto, MoveDocumentDto, DocumentQueryDto } from './dto/document.dto';
+import { CreateFolderDto, UpdateFolderDto } from './dto/folder.dto';
+import { NumberingService } from '../numbering/numbering.service';
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { SearchService } from '../search/search.service';
+import { NotificationsService } from '../notifications/notifications.service';
+export declare class DocumentsService {
+    private readonly docRepo;
+    private readonly folderRepo;
+    private readonly versionRepo;
+    private readonly accessLogRepo;
+    private readonly numberingService;
+    private readonly activityLogService;
+    private readonly searchService;
+    private readonly notificationsService;
+    constructor(docRepo: Repository<Document>, folderRepo: Repository<DocumentFolder>, versionRepo: Repository<DocumentVersion>, accessLogRepo: Repository<DocumentAccessLog>, numberingService: NumberingService, activityLogService: ActivityLogService, searchService: SearchService, notificationsService: NotificationsService);
+    createFolder(tenantId: string, userId: string, dto: CreateFolderDto): Promise<DocumentFolder>;
+    getFolders(tenantId: string, parentId?: string): Promise<DocumentFolder[]>;
+    getFolderTree(tenantId: string): Promise<DocumentFolder[]>;
+    updateFolder(id: string, tenantId: string, userId: string, dto: UpdateFolderDto): Promise<DocumentFolder>;
+    deleteFolder(id: string, tenantId: string, userId: string): Promise<void>;
+    create(tenantId: string, userId: string, dto: CreateDocumentDto): Promise<Document>;
+    findAll(tenantId: string, query: DocumentQueryDto): Promise<{
+        data: Document[];
+        total: number;
+    }>;
+    validateDocumentsExist(tenantId: string, ids: string[]): Promise<boolean>;
+    findOne(id: string, tenantId: string, userId: string): Promise<Document>;
+    update(id: string, tenantId: string, userId: string, dto: UpdateDocumentDto): Promise<Document>;
+    updateStatus(id: string, tenantId: string, userId: string, dto: UpdateDocumentStatusDto): Promise<Document>;
+    move(id: string, tenantId: string, userId: string, dto: MoveDocumentDto): Promise<Document>;
+    copy(id: string, tenantId: string, userId: string): Promise<Document>;
+    archive(id: string, tenantId: string, userId: string): Promise<Document>;
+    restore(id: string, tenantId: string, userId: string): Promise<Document>;
+    softDelete(id: string, tenantId: string, userId: string): Promise<void>;
+    trackDownload(id: string, tenantId: string, userId: string): Promise<void>;
+    getVersions(documentId: string, tenantId: string): Promise<DocumentVersion[]>;
+    restoreVersion(documentId: string, versionId: string, tenantId: string, userId: string): Promise<Document>;
+    getDashboardStats(tenantId: string, userId?: string): Promise<{
+        total: number;
+        pendingApproval: number;
+        draft: number;
+        approved: number;
+        recentlyUpdated: Document[];
+        expiringSoon: Document[];
+        recentlyViewed: DocumentAccessLog[];
+    }>;
+    private createVersion;
+    private indexDocument;
+    private notifyStatusChange;
+    notifyExpiringDocuments(tenantId: string): Promise<void>;
+    count(tenantId: string): Promise<number>;
+}
