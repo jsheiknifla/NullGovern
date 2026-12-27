@@ -1,0 +1,5 @@
+NullGovern is an enterprise Governance, Risk, Compliance (GRC), Audit, Documentation, and Operations Management Platform developed by NullGrids Labs.
+
+The platform helps organizations manage governance, compliance, risk, audits, documents, assets, incidents, users, workflows, training, internship management, and operational processes in one secure application.
+
+It is designed with enterprise-grade security, role-based access control, audit logging, workflow automation, and scalability.
